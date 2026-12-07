@@ -39,8 +39,8 @@ def identifier(parent, label):
     add(parent, "simple-id", uuid="{" + uuid + "}")
 
 
-def sheet(parent, name, metric, mark):
-    sheet_node = add(parent, "worksheet", name=name)
+def sheet(parent, name, metric, mark, number):
+    sheet_node = add(parent, "worksheet", name=name, number=number)
     table = add(sheet_node, "table")
     view = add(table, "view")
     add(add(view, "datasources"), "datasource", name=SOURCE)
@@ -55,11 +55,12 @@ def sheet(parent, name, metric, mark):
     add(table, "style")
     pane = add(add(table, "panes"), "pane")
     add(add(pane, "view"), "breakdown", value="auto")
-    add(pane, "mark", **{"class": mark})
+    add(pane, "mark", **{"class": mark, "type": mark})
     add(add(pane, "encodings"), "color", column=segment)
     add(table, "rows", value)
     add(table, "cols", period)
     identifier(sheet_node, name)
+    add(sheet_node, "worksheet-number", number=number)
 
 
 def build():
@@ -88,8 +89,8 @@ def build():
     worksheets = add(workbook, "worksheets")
     charts = [("Fall Enrollment", "headcount", "Line"), ("Enrollment Share", "campus_share_pct", "Bar"),
               ("Year-over-Year Growth", "yoy_pct", "Bar")]
-    for name, metric, mark in charts:
-        sheet(worksheets, name, metric, mark)
+    for number, (name, metric, mark) in enumerate(charts, start=1):
+        sheet(worksheets, name, metric, mark, number)
 
     dashboard = add(add(workbook, "dashboards"), "dashboard", name=DASHBOARD)
     add(dashboard, "size", minwidth=1120, maxwidth=1120, minheight=760, maxheight=760)

@@ -73,7 +73,7 @@
     </datasource>
   </datasources>
   <worksheets>
-    <worksheet name="Fall Enrollment">
+    <worksheet name="Fall Enrollment" number="1">
       <table>
         <view>
           <datasources>
@@ -95,7 +95,7 @@
             <view>
               <breakdown value="auto" />
             </view>
-            <mark class="Line" />
+            <mark class="Line" type="Line" />
             <encodings>
               <color column="[textscan.enrollment].[none:segment:nk]" />
             </encodings>
@@ -105,8 +105,9 @@
         <cols>[textscan.enrollment].[none:period:ok]</cols>
       </table>
       <simple-id uuid="{A835A0B0-26EE-5DCB-B7BA-A7438F605675}" />
+      <worksheet-number number="1" />
     </worksheet>
-    <worksheet name="Enrollment Share">
+    <worksheet name="Enrollment Share" number="2">
       <table>
         <view>
           <datasources>
@@ -128,7 +129,7 @@
             <view>
               <breakdown value="auto" />
             </view>
-            <mark class="Bar" />
+            <mark class="Bar" type="Bar" />
             <encodings>
               <color column="[textscan.enrollment].[none:segment:nk]" />
             </encodings>
@@ -138,8 +139,9 @@
         <cols>[textscan.enrollment].[none:period:ok]</cols>
       </table>
       <simple-id uuid="{D552F730-4054-562B-AA41-0C741E28E44B}" />
+      <worksheet-number number="2" />
     </worksheet>
-    <worksheet name="Year-over-Year Growth">
+    <worksheet name="Year-over-Year Growth" number="3">
       <table>
         <view>
           <datasources>
@@ -161,7 +163,7 @@
             <view>
               <breakdown value="auto" />
             </view>
-            <mark class="Bar" />
+            <mark class="Bar" type="Bar" />
             <encodings>
               <color column="[textscan.enrollment].[none:segment:nk]" />
             </encodings>
@@ -171,6 +173,7 @@
         <cols>[textscan.enrollment].[none:period:ok]</cols>
       </table>
       <simple-id uuid="{CC84546E-9B8B-5181-A145-026186BFAE36}" />
+      <worksheet-number number="3" />
     </worksheet>
   </worksheets>
   <dashboards>
