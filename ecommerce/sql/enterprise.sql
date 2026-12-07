@@ -1,0 +1,6 @@
+-- PostgreSQL; import both UCI Online Retail II sheets into this staging table.
+CREATE TABLE retail_stage (invoice text, stock_code text, description text, quantity integer, invoice_date timestamp, unit_price numeric(18,4), customer_id text, country text);
+CREATE VIEW retail_fact AS SELECT invoice,stock_code,quantity,invoice_date,unit_price,country,quantity*unit_price AS net_sales FROM retail_stage WHERE invoice_date IS NOT NULL AND unit_price >= 0 AND quantity <> 0;
+CREATE VIEW retail_monthly AS SELECT date_trunc('month',invoice_date)::date AS month,country,SUM(net_sales) AS net_sales,SUM(CASE WHEN quantity>0 AND invoice NOT LIKE 'C%' THEN net_sales ELSE 0 END) AS gross_sales,SUM(CASE WHEN quantity<0 THEN -net_sales ELSE 0 END) AS returns_value,COUNT(DISTINCT CASE WHEN quantity>0 AND invoice NOT LIKE 'C%' THEN invoice END) AS orders FROM retail_fact GROUP BY 1,2;
+SELECT COUNT(*) AS raw_rows,COUNT(*) FILTER(WHERE invoice_date IS NULL OR unit_price IS NULL OR quantity IS NULL) AS incomplete_rows FROM retail_stage;
+WITH m AS (SELECT month,SUM(net_sales) AS sales FROM retail_monthly GROUP BY month), t AS (SELECT *,LAG(sales) OVER(ORDER BY month) AS prior_sales FROM m) SELECT *,100*(sales-prior_sales)/NULLIF(prior_sales,0) AS growth_pct FROM t;
