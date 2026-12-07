@@ -1,9 +1,0 @@
-// Create each measure separately in Power BI. Table: retail_fact.
-Net Sales = SUM(retail_fact[net_sales])
-Gross Sales = CALCULATE([Net Sales], retail_fact[quantity] > 0, retail_fact[is_cancellation] = FALSE())
-Returns Value = -CALCULATE([Net Sales], retail_fact[quantity] < 0)
-Return Value Rate = DIVIDE([Returns Value], [Gross Sales])
-Orders = CALCULATE(DISTINCTCOUNT(retail_fact[invoice]), retail_fact[quantity] > 0, retail_fact[is_cancellation] = FALSE())
-Average Order Value = DIVIDE([Gross Sales], [Orders])
-Prior Month Sales = CALCULATE([Net Sales], DATEADD('Calendar'[Date], -1, MONTH))
-MoM Growth = DIVIDE([Net Sales] - [Prior Month Sales], [Prior Month Sales])

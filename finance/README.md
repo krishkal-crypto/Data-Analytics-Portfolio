@@ -1,17 +1,13 @@
-# Loan Portfolio Performance
+# Banking and Financial Analytics
 
-Independent portfolio case study | Power BI · SQL
+Compare assets, deposits, net loans and earnings by reporting state across four 2025 quarters. The [dashboard](dashboard.html), [CSV mart](data/public-mart.csv) and [DuckDB SQL](sql/public.sql) use FDIC financial filings.
 
-## Objective
-Monitor monthly volume, adverse-event rates and balance by segment. Identify changes requiring operational review.
+Each record represents a bank certificate and reporting quarter. Balance-sheet values are quarter-end snapshots in thousands of U.S. dollars. Compare quarters individually for stocks. Quarterly net income is the difference between consecutive year-to-date amounts for the same institution. First-quarter income equals its reported year-to-date value. A missing previous filing leaves later quarterly income unavailable. The dashboard includes coverage for that metric. State describes the institution's reporting location. It does not identify where customers or deposits originated. [FDIC BankFind API](https://api.fdic.gov/banks/docs)
 
-## Data
-[Monthly CSV](data/monthly.csv): 48 synthetic aggregate records covering January–December 2025. No individual records or confidential data. Values are illustrative, not observed business outcomes.
+The pipeline verifies bank–quarter uniqueness, checks asset totals against the output and reconciles each complete bank's quarterly net income to its year-end year-to-date filing. Compare state asset growth and loan-to-deposit ratios alongside reporting-bank counts because the mix of institutions can change.
 
-## Analysis
-[SQL script](sql/analysis.sql) defines the schema and calculates weighted event rates, segment totals and month-over-month volume changes. Import CSV after creating the table.
+## Power BI
 
-## Dashboard specification
-Import CSV into Power BI. Use KPI cards for total loans, defaults, weighted event rate and balance; a monthly trend, segment comparison and month/segment filters. DAX measures: Total Volume = SUM('loans'[loans]); Total Events = SUM('loans'[defaults]); Event Rate = DIVIDE([Total Events], [Total Volume]); Total Value = SUM('loans'[balance]). Rename imported table to loans. Format Event Rate as percentage.
+Open [Banking.pbip](powerbi/Banking.pbip) in Power BI Desktop and refresh the public data. The project includes a report, a semantic model and DAX measures. Desktop refresh and visual rendering remain unverified.
 
-Native dashboard workbook not yet included. SQL has not been executed against a database.
+Import the [Power Query connector](powerbi/import.pq) and use quarter and state slicers. Plot quarterly income and balance-sheet values in separate charts. For cross-state rollups within one quarter, use `DIVIDE(SUM(Mart[loans_kusd]), SUM(Mart[deposits_kusd]))` and format as a percentage.

@@ -1,0 +1,11 @@
+period,segment,headcount,previous_headcount,campus_headcount,rolling_mean,yoy_pct,campus_share_pct
+2019,Graduate,1435,,7297,1435.0,,19.67
+2019,Undergraduate,5862,,7297,5862.0,,80.33
+2020,Graduate,1405,1435,6829,1420.0,-2.09,20.57
+2020,Undergraduate,5424,5862,6829,5643.0,-7.47,79.43
+2021,Graduate,1423,1405,6418,1421.0,1.28,22.17
+2021,Undergraduate,4995,5424,6418,5427.0,-7.91,77.83
+2022,Graduate,1376,1423,5985,1401.3,-3.3,22.99
+2022,Undergraduate,4609,4995,5985,5009.3,-7.73,77.01
+2023,Graduate,1379,1376,6130,1392.7,0.22,22.5
+2023,Undergraduate,4751,4609,6130,4785.0,3.08,77.5

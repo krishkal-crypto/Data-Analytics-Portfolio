@@ -1,5 +1,0 @@
--- PostgreSQL; normalize FDIC quarterly files to consistent monetary units before import.
-CREATE TABLE bank_stage (report_date date, cert integer, state text, assets numeric, deposits numeric, net_loans numeric, net_income_ytd numeric);
-CREATE VIEW bank_quarterly AS SELECT report_date,state,SUM(assets) AS assets,SUM(deposits) AS deposits,SUM(net_loans) AS loans,100*SUM(net_loans)/NULLIF(SUM(deposits),0) AS loan_deposit_pct,COUNT(DISTINCT cert) AS banks FROM bank_stage GROUP BY 1,2;
-SELECT cert,report_date,COUNT(*) FROM bank_stage GROUP BY 1,2 HAVING COUNT(*)>1;
-WITH t AS (SELECT *,LAG(net_income_ytd) OVER(PARTITION BY cert,EXTRACT(YEAR FROM report_date) ORDER BY report_date) AS prior_ytd,LAG(report_date) OVER(PARTITION BY cert,EXTRACT(YEAR FROM report_date) ORDER BY report_date) AS prior_date FROM bank_stage) SELECT cert,report_date,CASE WHEN EXTRACT(QUARTER FROM report_date)=1 THEN net_income_ytd WHEN EXTRACT(QUARTER FROM report_date)-EXTRACT(QUARTER FROM prior_date)=1 THEN net_income_ytd-prior_ytd END AS quarterly_income FROM t;

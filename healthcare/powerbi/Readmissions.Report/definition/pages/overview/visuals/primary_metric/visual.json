@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "primary_metric",
+  "position": {
+    "x": 310,
+    "y": 28,
+    "z": 1,
+    "width": 940,
+    "height": 335,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Mart.State",
+              "nativeQueryRef": "State",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Share above expected"
+                }
+              },
+              "queryRef": "Mart.Share above expected",
+              "nativeQueryRef": "Share above expected",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

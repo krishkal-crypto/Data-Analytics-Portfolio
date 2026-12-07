@@ -1,0 +1,69 @@
+table Mart
+
+	measure 'Net recorded sales (GBP)' = SUM(Mart[net_gbp])
+		formatString: #,##0.00
+
+	measure 'Cancellation value (GBP)' = SUM(Mart[cancellation_gbp])
+		formatString: #,##0.00
+
+	measure 'Cancellation-value share' = DIVIDE(SUM(Mart[cancellation_gbp]), SUM(Mart[sales_gbp]))
+		formatString: 0.0%
+
+	column 'Month'
+		dataType: string
+		sourceColumn: period
+		summarizeBy: none
+		lineageTag: accac0d0-6ff3-510a-a111-d0945251dbe1
+
+	column 'Market'
+		dataType: string
+		sourceColumn: segment
+		summarizeBy: none
+		lineageTag: fc04f4ea-4965-54c7-a9aa-99da63b04915
+
+	column 'net_gbp'
+		dataType: double
+		sourceColumn: net_gbp
+		summarizeBy: none
+		lineageTag: b3487deb-b7d6-551f-b20d-e6dbfdc2d858
+
+	column 'sales_gbp'
+		dataType: double
+		sourceColumn: sales_gbp
+		summarizeBy: none
+		lineageTag: 6bff8cd5-9450-538a-b8b0-99d3bc8e41e5
+
+	column 'cancellation_gbp'
+		dataType: double
+		sourceColumn: cancellation_gbp
+		summarizeBy: none
+		lineageTag: abf0758b-7c86-5ab7-a04b-d5e8529f2bba
+
+	column 'sales_invoices'
+		dataType: double
+		sourceColumn: sales_invoices
+		summarizeBy: none
+		lineageTag: 6d986f81-a56a-57e5-a99f-089a88bea12c
+
+	column 'valid_lines'
+		dataType: double
+		sourceColumn: valid_lines
+		summarizeBy: none
+		lineageTag: dcc7cc29-3bfe-59f8-9ddb-11a654e23644
+
+	column 'mom_net_pct'
+		dataType: double
+		sourceColumn: mom_net_pct
+		summarizeBy: none
+		lineageTag: a8f97bbd-8e35-57d4-84b2-4ee01bb68b7b
+
+	partition Mart = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/krishkal-crypto/Data-Analytics-Portfolio/main/ecommerce/data/public-mart.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Mart = Table.TransformColumnTypes(Headers, {{"period", type text}, {"segment", type text}, {"sales_invoices", Int64.Type}, {"valid_lines", Int64.Type}, {"net_gbp", type number}, {"sales_gbp", type number}, {"cancellation_gbp", type number}, {"mom_net_pct", type number}}, "en-US"),
+			    Output = Table.AddColumn(Mart, "Month Date", each Date.FromText([period] & "-01", [Format="yyyy-MM-dd"]), type date)
+			in
+			    Output

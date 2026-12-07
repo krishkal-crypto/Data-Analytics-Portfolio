@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "metric_details",
+  "position": {
+    "x": 28,
+    "y": 380,
+    "z": 2,
+    "width": 1222,
+    "height": 306,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Mart.State",
+              "nativeQueryRef": "State",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Condition"
+                }
+              },
+              "queryRef": "Mart.Condition",
+              "nativeQueryRef": "Condition",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Share above expected"
+                }
+              },
+              "queryRef": "Mart.Share above expected",
+              "nativeQueryRef": "Share above expected",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Median state-condition ratio"
+                }
+              },
+              "queryRef": "Mart.Median state-condition ratio",
+              "nativeQueryRef": "Median state-condition ratio",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Reported facility measures"
+                }
+              },
+              "queryRef": "Mart.Reported facility measures",
+              "nativeQueryRef": "Reported facility measures",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

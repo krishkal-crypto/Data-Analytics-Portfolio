@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "metric_details",
+  "position": {
+    "x": 28,
+    "y": 380,
+    "z": 2,
+    "width": 1222,
+    "height": 306,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Quarter"
+                }
+              },
+              "queryRef": "Mart.Quarter",
+              "nativeQueryRef": "Quarter",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "Mart.State",
+              "nativeQueryRef": "State",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Assets (USD thousands)"
+                }
+              },
+              "queryRef": "Mart.Assets (USD thousands)",
+              "nativeQueryRef": "Assets (USD thousands)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Quarterly income (USD thousands)"
+                }
+              },
+              "queryRef": "Mart.Quarterly income (USD thousands)",
+              "nativeQueryRef": "Quarterly income (USD thousands)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Loan-to-deposit ratio"
+                }
+              },
+              "queryRef": "Mart.Loan-to-deposit ratio",
+              "nativeQueryRef": "Loan-to-deposit ratio",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

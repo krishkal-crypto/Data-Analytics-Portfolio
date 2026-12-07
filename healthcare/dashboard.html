@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Enterprise Analytics</title>
+<style>
+:root { color-scheme: light; font: 16px system-ui, sans-serif; color: #142331; background: #f2f5f7; }
+body { margin: 0; } main { max-width: 1020px; padding: 44px 24px; margin: auto; }
+h1 { margin: 0 0 8px; line-height: 1.12; font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: 1.1rem; margin: 0; }
+header p { color: #496178; margin-top: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0 16px; }
+label { display: grid; gap: 5px; flex: 1; min-width: 165px; font-weight: 600; font-size: .9rem; }
+select { color: inherit; background: white; border: 1px solid #8092a2; border-radius: 6px; padding: 9px; font: inherit; width: 100%; }
+section { background: white; padding: 20px; border-radius: 10px; border: 1px solid #d8e0e7; margin-bottom: 16px; }
+.summary { min-height: 1.5em; color: #496178; margin: 8px 0 0; }
+.chart { display: grid; gap: 7px; margin: 20px 0 0; }
+.line { display: grid; grid-template-columns: minmax(65px, 1fr) 4fr minmax(92px, auto); align-items: center; gap: 9px; font-size: .88rem; }
+.track { display: grid; grid-template-columns: 1fr 1fr; height: 13px; background: #e9eff3; }
+.fill { display: block; width: var(--size); height: 13px; background: #116767; }
+.fill.negative { grid-column: 1; justify-self: end; background: #a04535; }
+.fill.positive { grid-column: 2; }
+.value { text-align: right; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow: auto; max-height: 30rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #d8e0e7; }
+th { background: white; position: sticky; top: 0; }
+a { color: #075e66; } :focus-visible { outline: 2px solid #075e66; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<header><h1>Healthcare Enterprise Analytics</h1><p>CMS FY 2026 HRRP</p><p><a href="data/public-mart.csv" download>Download data (CSV)</a></p></header>
+<div class="filters">
+<label>Metric<select id="metric"></select></label>
+<label><span id="period-label"></span><select id="period"></select></label>
+<label><span id="segment-label"></span><select id="segment"></select></label>
+</div>
+<section>
+<h2 id="chart-title"></h2><p id="summary" class="summary" role="status"></p>
+<div id="chart" class="chart"></div>
+</section>
+<section class="table-scroll" aria-label="Filtered records">
+<table><thead><tr id="head"></tr></thead><tbody id="data"></tbody></table>
+</section>
+</main>
+<script type="application/json" id="model">{"columns":["period","segment","median_ratio","reported_measures","above_expected","hospitals","above_expected_pct","state_rank"],"rows":[["AK","AMI",0.9844,5,2,5,40.0,31],["AK","CABG",1.0097,2,1,2,50.0,17],["AK","COPD",0.9659,7,3,7,42.86,48],["AK","HF",1.0004,8,4,8,50.0,18],["AK","HIP-KNEE",0.9815,6,3,6,50.0,26],["AK","PN",0.9729,8,2,8,25.0,34],["AL","AMI",1.0167,30,20,30,66.67,4],["AL","CABG",1.0243,19,12,19,63.16,10],["AL","COPD",0.9903,48,17,48,35.42,29],["AL","HF",1.0113,55,33,55,60.0,10],["AL","HIP-KNEE",0.9959,31,15,31,48.39,23],["AL","PN",1.0019,64,33,64,51.56,15],["AR","AMI",1.0075,25,15,25,60.0,15],["AR","CABG",1.0049,13,7,13,53.85,21],["AR","COPD",0.9763,30,12,30,40.0,42],["AR","HF",1.0037,35,19,35,54.29,16],["AR","HIP-KNEE",0.9752,14,5,14,35.71,30],["AR","PN",1.0123,39,24,39,61.54,8],["AZ","AMI",1.0136,37,21,37,56.76,5],["AZ","CABG",1.0272,20,14,20,70.0,9],["AZ","COPD",0.991,43,18,43,41.86,28],["AZ","HF",0.9991,50,24,50,48.0,19],["AZ","HIP-KNEE",0.9736,28,13,28,46.43,33],["AZ","PN",0.992,54,25,54,46.3,20],["CA","AMI",1.0113,141,84,141,59.57,8],["CA","CABG",0.9971,86,42,86,48.84,23],["CA","COPD",1.0014,200,102,200,51.0,13],["CA","HF",1.0114,235,141,235,60.0,9],["CA","HIP-KNEE",0.9643,137,58,137,42.34,37],["CA","PN",1.0141,239,146,239,61.09,7],["CO","AMI",0.9425,32,7,32,21.88,44],["CO","CABG",0.9731,13,4,13,30.77,36],["CO","COPD",0.9776,30,9,30,30.0,40],["CO","HF",0.9666,41,8,41,19.51,38],["CO","HIP-KNEE",0.9208,24,7,24,29.17,47],["CO","PN",0.9838,43,14,43,32.56,28],["CT","AMI",0.9884,15,5,15,33.33,30],["CT","CABG",0.9891,8,4,8,50.0,27],["CT","COPD",1.0067,25,14,25,56.0,8],["CT","HF",0.9977,25,12,25,48.0,21],["CT","HIP-KNEE",0.9294,14,4,14,28.57,45],["CT","PN",1.0083,25,13,25,52.0,10],["DC","AMI",0.9807,4,1,4,25.0,36],["DC","CABG",0.9544,2,1,2,50.0,43],["DC","COPD",0.9811,6,2,6,33.33,34],["DC","HF",0.9642,6,1,6,16.67,39],["DC","HIP-KNEE",1.0399,4,3,4,75.0,5],["DC","PN",0.9913,6,1,6,16.67,21],["DE","AMI",1.0,6,3,6,50.0,21],["DE","CABG",1.0228,3,2,3,66.67,11],["DE","COPD",0.9807,6,1,6,16.67,36],["DE","HF",0.9595,6,0,6,0.0,40],["DE","HIP-KNEE",1.017,4,2,4,50.0,13],["DE","PN",0.9543,6,1,6,16.67,45],["FL","AMI",1.0199,128,83,128,64.84,3],["FL","CABG",1.0201,65,34,65,52.31,15],["FL","COPD",1.0034,154,80,154,51.95,12],["FL","HF",1.0253,161,108,161,67.08,4],["FL","HIP-KNEE",1.014,99,52,99,52.53,15],["FL","PN",1.0067,164,86,164,52.44,11],["GA","AMI",0.9971,55,27,55,49.09,24],["GA","CABG",1.0451,19,15,19,78.95,4],["GA","COPD",1.0157,73,47,73,64.38,5],["GA","HF",1.0058,80,42,80,52.5,13],["GA","HIP-KNEE",1.014,31,17,31,54.84,15],["GA","PN",1.0022,88,45,88,51.14,14],["HI","AMI",1.0109,7,5,7,71.43,10],["HI","CABG",0.9704,2,1,2,50.0,37],["HI","COPD",0.9925,7,3,7,42.86,25],["HI","HF",0.9991,11,5,11,45.45,19],["HI","HIP-KNEE",0.9653,4,1,4,25.0,36],["HI","PN",0.9266,11,3,11,27.27,49],["IA","AMI",0.9823,22,7,22,31.82,34],["IA","CABG",0.9649,9,3,9,33.33,38],["IA","COPD",0.9709,25,5,25,20.0,45],["IA","HF",0.9748,28,9,28,32.14,33],["IA","HIP-KNEE",0.973,19,8,19,42.11,34],["IA","PN",0.966,28,5,28,17.86,38],["ID","AMI",0.9226,9,1,9,11.11,49],["ID","CABG",1.0222,5,3,5,60.0,12],["ID","COPD",0.9575,10,1,10,10.0,49],["ID","HF",0.9062,12,1,12,8.33,49],["ID","HIP-KNEE",0.9812,8,3,8,37.5,27],["ID","PN",0.9599,12,2,12,16.67,41],["IL","AMI",1.0123,81,47,81,58.02,7],["IL","CABG",1.0307,40,23,40,57.5,7],["IL","COPD",1.005,102,55,102,53.92,10],["IL","HF",1.0126,106,58,106,54.72,7],["IL","HIP-KNEE",1.0379,56,36,56,64.29,7],["IL","PN",1.0164,106,65,106,61.32,4],["IN","AMI",0.9942,44,19,44,43.18,27],["IN","CABG",0.981,24,11,24,45.83,31],["IN","COPD",0.9988,68,34,68,50.0,16],["IN","HF",0.996,72,35,72,48.61,24],["IN","HIP-KNEE",0.9751,42,16,42,38.1,31],["IN","PN",0.9884,71,30,71,42.25,23],["KS","AMI",0.9381,21,4,21,19.05,46],["KS","CABG",0.9781,13,5,13,38.46,33],["KS","COPD",0.9795,27,10,27,37.04,37],["KS","HF",0.9713,33,6,33,18.18,35],["KS","HIP-KNEE",0.9434,29,9,29,31.03,43],["KS","PN",0.9713,34,13,34,38.24,36],["KY","AMI",0.9944,32,14,32,43.75,26],["KY","CABG",0.9627,14,4,14,28.57,39],["KY","COPD",1.0172,50,31,50,62.0,4],["KY","HF",1.012,58,32,58,55.17,8],["KY","HIP-KNEE",1.0958,14,10,14,71.43,1],["KY","PN",1.0051,59,32,59,54.24,12],["LA","AMI",1.011,29,16,29,55.17,9],["LA","CABG",1.0307,20,12,20,60.0,7],["LA","COPD",0.9946,39,16,39,41.03,22],["LA","HF",1.0081,56,31,56,55.36,11],["LA","HIP-KNEE",0.9992,20,10,20,50.0,20],["LA","PN",1.0006,58,29,58,50.0,16],["MA","AMI",1.0285,33,23,33,69.7,2],["MA","CABG",1.0527,13,8,13,61.54,3],["MA","COPD",1.0473,49,34,49,69.39,1],["MA","HF",1.045,51,35,51,68.63,1],["MA","HIP-KNEE",0.9467,43,14,43,32.56,41],["MA","PN",1.0319,51,36,51,70.59,2],["MD","AMI",0.9825,32,15,32,46.88,33],["MD","CABG",0.9508,11,2,11,18.18,44],["MD","COPD",0.9941,41,19,41,46.34,23],["MD","HF",0.969,41,12,41,29.27,36],["MD","HIP-KNEE",1.011,29,16,29,55.17,16],["MD","PN",0.9656,41,15,41,36.59,39],["ME","AMI",0.9359,6,0,6,0.0,47],["ME","CABG",0.9588,3,0,3,0.0,40],["ME","COPD",0.9817,11,3,11,27.27,33],["ME","HF",0.9455,13,3,13,23.08,46],["ME","HIP-KNEE",0.9045,3,0,3,0.0,48],["ME","PN",0.9513,13,4,13,30.77,48],["MI","AMI",0.9982,50,24,50,48.0,23],["MI","CABG",0.9764,30,11,30,36.67,34],["MI","COPD",0.9901,77,28,77,36.36,30],["MI","HF",0.9897,81,38,81,46.91,26],["MI","HIP-KNEE",1.0516,41,31,41,75.61,3],["MI","PN",1.0019,83,42,83,50.6,15],["MN","AMI",0.9745,20,5,20,25.0,38],["MN","CABG",0.9549,13,5,13,38.46,42],["MN","COPD",0.9794,31,11,31,35.48,38],["MN","HF",0.9772,44,12,44,27.27,31],["MN","HIP-KNEE",0.9704,24,9,24,37.5,35],["MN","PN",0.973,43,12,43,27.91,33],["MO","AMI",1.0076,45,26,45,57.78,14],["MO","CABG",0.9571,24,10,24,41.67,41],["MO","COPD",0.9947,56,25,56,44.64,21],["MO","HF",0.9894,59,28,59,47.46,27],["MO","HIP-KNEE",1.015,38,21,38,55.26,14],["MO","PN",0.9812,62,25,62,40.32,30],["MS","AMI",1.0103,22,13,22,59.09,11],["MS","CABG",0.9902,14,7,14,50.0,26],["MS","COPD",1.0049,37,22,37,59.46,11],["MS","HF",1.0144,48,32,48,66.67,6],["MS","HIP-KNEE",0.9625,15,7,15,46.67,38],["MS","PN",1.0152,49,32,49,65.31,6],["MT","AMI",0.9314,10,1,10,10.0,48],["MT","CABG",1.0327,6,4,6,66.67,6],["MT","COPD",0.9789,9,1,9,11.11,39],["MT","HF",0.9738,10,1,10,10.0,34],["MT","HIP-KNEE",0.9395,8,3,8,37.5,44],["MT","PN",0.9082,10,0,10,0.0,50],["NC","AMI",0.989,47,21,47,44.68,29],["NC","CABG",0.9704,20,7,20,35.0,37],["NC","COPD",0.9972,72,34,72,47.22,17],["NC","HF",0.9982,75,36,75,48.0,20],["NC","HIP-KNEE",0.9892,45,21,45,46.67,25],["NC","PN",0.9767,76,27,76,35.53,32],["ND","AMI",0.9202,6,0,6,0.0,50],["ND","CABG",0.9939,6,3,6,50.0,24],["ND","COPD",0.9809,7,2,7,28.57,35],["ND","HF",0.9268,6,0,6,0.0,48],["ND","HIP-KNEE",0.8404,3,1,3,33.33,49],["ND","PN",0.9648,7,0,7,0.0,40],["NE","AMI",0.9487,17,2,17,11.76,43],["NE","CABG",0.9307,8,2,8,25.0,47],["NE","COPD",0.9772,18,5,18,27.78,41],["NE","HF",0.9841,20,8,20,40.0,29],["NE","HIP-KNEE",0.9812,11,4,11,36.36,27],["NE","PN",1.0042,19,12,19,63.16,13],["NH","AMI",0.974,11,3,11,27.27,39],["NH","CABG",1.0275,4,2,4,50.0,8],["NH","COPD",1.0178,13,8,13,61.54,3],["NH","HF",0.9572,13,5,13,38.46,43],["NH","HIP-KNEE",1.0415,9,6,9,66.67,4],["NH","PN",0.9861,13,4,13,30.77,25],["NJ","AMI",1.0082,46,25,46,54.35,12],["NJ","CABG",1.0089,14,7,14,50.0,18],["NJ","COPD",1.0212,58,39,58,67.24,2],["NJ","HF",1.0277,60,40,60,66.67,2],["NJ","HIP-KNEE",1.0389,33,21,33,63.64,6],["NJ","PN",1.0355,61,46,61,75.41,1],["NM","AMI",1.0047,11,6,11,54.55,18],["NM","CABG",1.0221,4,3,4,75.0,13],["NM","COPD",0.9949,11,5,11,45.45,19],["NM","HF",0.9878,21,5,21,23.81,28],["NM","HIP-KNEE",0.9773,6,3,6,50.0,29],["NM","PN",0.9845,23,7,23,30.43,27],["NV","AMI",0.9912,16,6,16,37.5,28],["NV","CABG",1.0673,10,6,10,60.0,2],["NV","COPD",0.9853,18,8,18,44.44,31],["NV","HF",1.0247,18,10,18,55.56,5],["NV","HIP-KNEE",0.9504,13,5,13,38.46,39],["NV","PN",1.0257,19,13,19,68.42,3],["NY","AMI",1.0048,71,37,71,52.11,17],["NY","CABG",0.9886,29,10,29,34.48,28],["NY","COPD",1.012,112,68,112,60.71,6],["NY","HF",1.0071,120,64,120,53.33,12],["NY","HIP-KNEE",0.9481,66,23,66,34.85,40],["NY","PN",1.0154,122,72,122,59.02,5],["OH","AMI",1.008,72,42,72,58.33,13],["OH","CABG",1.0206,40,25,40,62.5,14],["OH","COPD",0.997,101,47,101,46.53,18],["OH","HF",1.0042,107,59,107,55.14,15],["OH","HIP-KNEE",1.0033,54,28,54,51.85,17],["OH","PN",0.9982,107,49,107,45.79,17],["OK","AMI",1.0005,28,14,28,50.0,20],["OK","CABG",0.9935,10,5,10,50.0,25],["OK","COPD",0.9935,44,17,44,38.64,24],["OK","HF",0.9817,52,18,52,34.62,30],["OK","HIP-KNEE",0.9982,35,17,35,48.57,22],["OK","PN",0.9787,57,21,57,36.84,31],["OR","AMI",0.9359,21,4,21,19.05,47],["OR","CABG",0.942,10,1,10,10.0,46],["OR","COPD",0.969,23,5,23,21.74,46],["OR","HF",0.9518,30,5,30,16.67,45],["OR","HIP-KNEE",0.9985,15,7,15,46.67,21],["OR","PN",0.9728,32,8,32,25.0,35],["PA","AMI",1.006,83,47,83,56.63,16],["PA","CABG",1.02,44,26,44,59.09,16],["PA","COPD",1.0096,103,60,103,58.25,7],["PA","HF",1.0054,118,64,118,54.24,14],["PA","HIP-KNEE",0.9745,77,33,77,42.86,32],["PA","PN",0.9893,120,48,120,40.0,22],["RI","AMI",1.0517,4,3,4,75.0,1],["RI","CABG",0.8686,1,0,1,0.0,49],["RI","COPD",0.9941,9,4,9,44.44,23],["RI","HF",0.9579,9,2,9,22.22,41],["RI","HIP-KNEE",0.9801,5,2,5,40.0,28],["RI","PN",0.9597,9,2,9,22.22,42],["SC","AMI",0.9968,23,11,23,47.83,25],["SC","CABG",1.001,15,8,15,53.33,22],["SC","COPD",0.9925,43,17,43,39.53,25],["SC","HF",1.002,47,24,47,51.06,17],["SC","HIP-KNEE",1.0564,24,14,24,58.33,2],["SC","PN",0.986,50,19,50,38.0,26],["SD","AMI",0.9409,5,2,5,40.0,45],["SD","CABG",1.0068,3,2,3,66.67,19],["SD","COPD",0.9753,8,0,8,0.0,43],["SD","HF",0.9948,11,5,11,45.45,25],["SD","HIP-KNEE",1.0018,11,6,11,54.55,19],["SD","PN",0.9537,11,2,11,18.18,46],["TN","AMI",0.9985,39,18,39,46.15,22],["TN","CABG",1.036,20,15,20,75.0,5],["TN","COPD",0.9919,61,28,61,45.9,26],["TN","HF",0.9967,62,30,62,48.39,23],["TN","HIP-KNEE",1.0207,32,22,32,68.75,10],["TN","PN",0.9941,71,32,71,45.07,19],["TX","AMI",1.0132,149,82,149,55.03,6],["TX","CABG",1.0058,81,43,81,53.09,20],["TX","COPD",0.9948,162,70,162,43.21,20],["TX","HF",1.0042,197,104,197,52.79,15],["TX","HIP-KNEE",0.9924,95,47,95,49.47,24],["TX","PN",0.995,214,99,214,46.26,18],["UT","AMI",0.9592,12,2,12,16.67,42],["UT","CABG",0.9783,7,3,7,42.86,32],["UT","COPD",0.9685,9,2,9,22.22,47],["UT","HF",0.9578,26,2,26,7.69,42],["UT","HIP-KNEE",1.0368,16,9,16,56.25,8],["UT","PN",0.9559,29,2,29,6.9,43],["VA","AMI",0.9843,45,17,45,37.78,32],["VA","CABG",0.9852,18,8,18,44.44,30],["VA","COPD",0.9914,66,28,66,42.42,27],["VA","HF",0.9968,67,32,67,47.76,22],["VA","HIP-KNEE",1.0277,37,20,37,54.05,9],["VA","PN",0.987,69,29,69,42.03,24],["VT","AMI",0.9715,3,1,3,33.33,41],["VT","CABG",0.8992,1,0,1,0.0,48],["VT","COPD",0.9989,6,3,6,50.0,15],["VT","HF",0.9688,6,1,6,16.67,37],["VT","HIP-KNEE",1.0192,5,3,5,60.0,11],["VT","PN",0.9558,6,1,6,16.67,44],["WA","AMI",0.9803,34,11,34,32.35,37],["WA","CABG",0.9469,15,3,15,20.0,45],["WA","COPD",0.9992,40,20,40,50.0,14],["WA","HF",0.956,44,7,44,15.91,44],["WA","HIP-KNEE",0.9234,29,8,29,27.59,46],["WA","PN",0.9703,45,9,45,20.0,37],["WI","AMI",0.9812,35,12,35,34.29,35],["WI","CABG",0.9856,19,9,19,47.37,29],["WI","COPD",0.9823,50,12,50,24.0,32],["WI","HF",0.9751,59,18,59,30.51,32],["WI","HIP-KNEE",1.0026,22,11,22,50.0,18],["WI","PN",0.9833,60,20,60,33.33,29],["WV","AMI",1.0046,13,7,13,53.85,19],["WV","CABG",0.9736,6,3,6,50.0,35],["WV","COPD",1.0061,21,11,21,52.38,9],["WV","HF",1.0256,21,13,21,61.9,3],["WV","HIP-KNEE",0.9456,13,4,13,30.77,42],["WV","PN",1.0106,21,13,21,61.9,9],["WY","AMI",0.9729,4,1,4,25.0,40],["WY","CABG",1.1084,2,2,2,100.0,1],["WY","COPD",0.9729,7,1,7,14.29,44],["WY","HF",0.9454,7,0,7,0.0,47],["WY","HIP-KNEE",1.018,6,5,6,83.33,12],["WY","PN",0.9515,7,1,7,14.29,47]],"metrics":[["above_expected_pct","Reported ratios above 1","%"],["median_ratio","Median excess readmission ratio",""],["reported_measures","Reported hospital measures",""],["hospitals","Reporting hospitals",""],["state_rank","State rank by median ratio",""]],"period":"State","segment":"Condition"}</script>
+<script>
+const get = id => document.getElementById(id);
+const model = JSON.parse(get("model").textContent);
+const rows = model.rows.map(row => Object.fromEntries(model.columns.map((key, i) => [key, row[i]])));
+const keys = key => [...new Set(rows.map(row => row[key]))].sort();
+const formatter = new Intl.NumberFormat("en-US", {maximumFractionDigits: 4});
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function options(id, pairs) {
+  get(id).replaceChildren(...pairs.map(([value, label]) => new Option(label, value)));
+}
+options("metric", model.metrics.map(([key, label]) => [key, label]));
+options("period", [["", "All"], ...keys("period").map(value => [value, value])]);
+options("segment", [["", "All"], ...keys("segment").map(value => [value, value])]);
+get("period-label").textContent = model.period;
+get("segment-label").textContent = model.segment;
+get("segment").value = rows.some(r => r.segment === "United Kingdom") ? "United Kingdom" : (rows.some(r => r.segment === "Graduate") ? "Graduate" : "MI");
+if (!get("segment").value) get("segment").selectedIndex = 0;
+function render() {
+  const key = get("metric").value;
+  const [, metric, unit] = model.metrics.find(item => item[0] === key);
+  const period = get("period").value;
+  const segment = get("segment").value;
+  const filtered = rows.filter(row => (!period || row.period === period) && (!segment || row.segment === segment));
+  const available = filtered.filter(row => row[key] !== null);
+  const overview = !segment;
+  const ordered = overview ? [...available].sort((a, b) => b[key] - a[key]) : available;
+  const plotted = overview ? ordered.slice(0, 14) : ordered;
+  const max = Math.max(1, ...plotted.map(row => Math.abs(row[key])));
+  const fmt = value => value === null ? "—" : formatter.format(value) + (unit === "%" ? "%" : "");
+  get("chart-title").textContent = metric + (unit && unit !== "%" ? " (" + unit + ")" : "");
+  get("summary").textContent = available.length ? plotted.length + " shown · " + filtered.length + " filtered records" : "No reported values for this selection.";
+  get("chart").replaceChildren(...plotted.map(row => {
+    const line = element("div");
+    line.className = "line";
+    const track = element("div");
+    track.className = "track";
+    track.setAttribute("aria-hidden", "true");
+    const fill = element("span");
+    fill.className = "fill " + (row[key] < 0 ? "negative" : "positive");
+    fill.style.setProperty("--size", (Math.abs(row[key]) / max * 100) + "%");
+    track.append(fill);
+    const value = element("span", fmt(row[key]));
+    value.className = "value";
+    line.append(element("span", overview ? row.period + " / " + row.segment : row.period), track, value);
+    return line;
+  }));
+  get("head").replaceChildren(...[model.period, model.segment, metric].map(label => element("th", label)));
+  get("data").replaceChildren(...filtered.map(row => {
+    const tr = element("tr");
+    tr.append(...[row.period, row.segment, fmt(row[key])].map(value => element("td", value)));
+    return tr;
+  }));
+}
+for (const id of ["period", "segment", "metric"]) get(id).addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+table Mart
+
+	measure 'Assets (USD thousands)' = SUM(Mart[assets_kusd])
+		formatString: #,##0
+
+	measure 'Quarterly income (USD thousands)' = SUM(Mart[quarter_income_kusd])
+		formatString: #,##0
+
+	measure 'Loan-to-deposit ratio' = DIVIDE(SUM(Mart[loans_kusd]), SUM(Mart[deposits_kusd]))
+		formatString: 0.0%
+
+	column 'Quarter'
+		dataType: dateTime
+		sourceColumn: period
+		summarizeBy: none
+		lineageTag: ced4e70d-9ecd-5a12-bae3-bcd47d54ca1c
+
+	column 'State'
+		dataType: string
+		sourceColumn: segment
+		summarizeBy: none
+		lineageTag: 00606669-224a-534f-a6ee-06690f2f8245
+
+	column 'assets_kusd'
+		dataType: double
+		sourceColumn: assets_kusd
+		summarizeBy: none
+		lineageTag: 321c3e83-5e99-554e-b48f-423726a4c602
+
+	column 'deposits_kusd'
+		dataType: double
+		sourceColumn: deposits_kusd
+		summarizeBy: none
+		lineageTag: 94fdc5e5-d95c-5544-b8d6-6f4d0982d7e8
+
+	column 'loans_kusd'
+		dataType: double
+		sourceColumn: loans_kusd
+		summarizeBy: none
+		lineageTag: 73614ca2-59e2-5cf5-a1cc-1cad6a23d7d1
+
+	column 'quarter_income_kusd'
+		dataType: double
+		sourceColumn: quarter_income_kusd
+		summarizeBy: none
+		lineageTag: 4ebca044-b7c7-5e74-868a-eeff544e7a27
+
+	column 'banks'
+		dataType: double
+		sourceColumn: banks
+		summarizeBy: none
+		lineageTag: 2c1821d9-1cf5-58b1-87eb-f4aebb233157
+
+	column 'banks_with_quarter_income'
+		dataType: double
+		sourceColumn: banks_with_quarter_income
+		summarizeBy: none
+		lineageTag: 80e02e39-dfb3-5964-a24e-2647361344e6
+
+	column 'loan_to_deposit_pct'
+		dataType: double
+		sourceColumn: loan_to_deposit_pct
+		summarizeBy: none
+		lineageTag: 27209abc-3606-5145-8eeb-866243a510cc
+
+	column 'asset_growth_pct'
+		dataType: double
+		sourceColumn: asset_growth_pct
+		summarizeBy: none
+		lineageTag: 979b5418-42d8-56e8-bc60-7fe9d4ed61a8
+
+	partition Mart = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/krishkal-crypto/Data-Analytics-Portfolio/main/finance/data/public-mart.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Mart = Table.TransformColumnTypes(Headers, {{"period", type date}, {"segment", type text}, {"assets_kusd", Int64.Type}, {"deposits_kusd", Int64.Type}, {"loans_kusd", Int64.Type}, {"quarter_income_kusd", Int64.Type}, {"banks", Int64.Type}, {"banks_with_quarter_income", Int64.Type}, {"loan_to_deposit_pct", type number}, {"asset_growth_pct", type number}}, "en-US")
+			in
+			    Mart

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "metric_details",
+  "position": {
+    "x": 28,
+    "y": 380,
+    "z": 2,
+    "width": 1222,
+    "height": 306,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Mart.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "Mart.Market",
+              "nativeQueryRef": "Market",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Net recorded sales (GBP)"
+                }
+              },
+              "queryRef": "Mart.Net recorded sales (GBP)",
+              "nativeQueryRef": "Net recorded sales (GBP)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Cancellation value (GBP)"
+                }
+              },
+              "queryRef": "Mart.Cancellation value (GBP)",
+              "nativeQueryRef": "Cancellation value (GBP)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Cancellation-value share"
+                }
+              },
+              "queryRef": "Mart.Cancellation-value share",
+              "nativeQueryRef": "Cancellation-value share",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

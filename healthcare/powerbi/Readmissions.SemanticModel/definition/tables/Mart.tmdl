@@ -1,0 +1,68 @@
+table Mart
+
+	measure 'Share above expected' = DIVIDE(SUM(Mart[above_expected]), SUM(Mart[reported_measures]))
+		formatString: 0.0%
+
+	measure 'Median state-condition ratio' = SELECTEDVALUE(Mart[median_ratio])
+		formatString: 0.0000
+
+	measure 'Reported facility measures' = SUM(Mart[reported_measures])
+		formatString: #,##0
+
+	column 'State'
+		dataType: string
+		sourceColumn: period
+		summarizeBy: none
+		lineageTag: 0fac855f-9461-53f8-9f56-2dc48734ac1b
+
+	column 'Condition'
+		dataType: string
+		sourceColumn: segment
+		summarizeBy: none
+		lineageTag: da3e7f4a-f2dd-5e65-bb74-3ae04d88dd4b
+
+	column 'median_ratio'
+		dataType: double
+		sourceColumn: median_ratio
+		summarizeBy: none
+		lineageTag: 2817c36a-f59b-5221-a0de-6cea68b4301b
+
+	column 'reported_measures'
+		dataType: double
+		sourceColumn: reported_measures
+		summarizeBy: none
+		lineageTag: 0a8b90ff-4085-5bbe-a223-f35d46ef26ea
+
+	column 'above_expected'
+		dataType: double
+		sourceColumn: above_expected
+		summarizeBy: none
+		lineageTag: fe93f035-f7f4-5524-8883-d7c9faed2881
+
+	column 'hospitals'
+		dataType: double
+		sourceColumn: hospitals
+		summarizeBy: none
+		lineageTag: 778918c1-40b3-5426-9650-c9accb21d49c
+
+	column 'above_expected_pct'
+		dataType: double
+		sourceColumn: above_expected_pct
+		summarizeBy: none
+		lineageTag: 5838d32d-77a8-5383-ab3a-bcc5006ed97e
+
+	column 'state_rank'
+		dataType: double
+		sourceColumn: state_rank
+		summarizeBy: none
+		lineageTag: b7fb5b82-d5dc-58ca-95e7-e4a654f098a6
+
+	partition Mart = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/krishkal-crypto/Data-Analytics-Portfolio/main/healthcare/data/public-mart.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Mart = Table.TransformColumnTypes(Headers, {{"period", type text}, {"segment", type text}, {"reported_measures", Int64.Type}, {"above_expected", Int64.Type}, {"hospitals", Int64.Type}, {"state_rank", Int64.Type}, {"median_ratio", type number}, {"above_expected_pct", type number}}, "en-US")
+			in
+			    Mart

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "primary_metric",
+  "position": {
+    "x": 310,
+    "y": 28,
+    "z": 1,
+    "width": 940,
+    "height": 335,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Mart.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mart"
+                    }
+                  },
+                  "Property": "Net recorded sales (GBP)"
+                }
+              },
+              "queryRef": "Mart.Net recorded sales (GBP)",
+              "nativeQueryRef": "Net recorded sales (GBP)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

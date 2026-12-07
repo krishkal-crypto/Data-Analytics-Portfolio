@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+:root { color-scheme: light; font: 16px system-ui, sans-serif; color: #142331; background: #f2f5f7; }
+body { margin: 0; } main { max-width: 1020px; padding: 44px 24px; margin: auto; }
+h1 { margin: 0 0 8px; line-height: 1.12; font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: 1.1rem; margin: 0; }
+header p { color: #496178; margin-top: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0 16px; }
+label { display: grid; gap: 5px; flex: 1; min-width: 165px; font-weight: 600; font-size: .9rem; }
+select { color: inherit; background: white; border: 1px solid #8092a2; border-radius: 6px; padding: 9px; font: inherit; width: 100%; }
+section { background: white; padding: 20px; border-radius: 10px; border: 1px solid #d8e0e7; margin-bottom: 16px; }
+.summary { min-height: 1.5em; color: #496178; margin: 8px 0 0; }
+.chart { display: grid; gap: 7px; margin: 20px 0 0; }
+.line { display: grid; grid-template-columns: minmax(65px, 1fr) 4fr minmax(92px, auto); align-items: center; gap: 9px; font-size: .88rem; }
+.track { display: grid; grid-template-columns: 1fr 1fr; height: 13px; background: #e9eff3; }
+.fill { display: block; width: var(--size); height: 13px; background: #116767; }
+.fill.negative { grid-column: 1; justify-self: end; background: #a04535; }
+.fill.positive { grid-column: 2; }
+.value { text-align: right; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow: auto; max-height: 30rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #d8e0e7; }
+th { background: white; position: sticky; top: 0; }
+a { color: #075e66; } :focus-visible { outline: 2px solid #075e66; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<header><h1>{{TITLE}}</h1><p>{{SOURCE}}</p><p><a href="data/public-mart.csv" download>Download data (CSV)</a></p></header>
+<div class="filters">
+<label>Metric<select id="metric"></select></label>
+<label><span id="period-label"></span><select id="period"></select></label>
+<label><span id="segment-label"></span><select id="segment"></select></label>
+</div>
+<section>
+<h2 id="chart-title"></h2><p id="summary" class="summary" role="status"></p>
+<div id="chart" class="chart"></div>
+</section>
+<section class="table-scroll" aria-label="Filtered records">
+<table><thead><tr id="head"></tr></thead><tbody id="data"></tbody></table>
+</section>
+</main>
+<script type="application/json" id="model">{{PAYLOAD}}</script>
+<script>
+const get = id => document.getElementById(id);
+const model = JSON.parse(get("model").textContent);
+const rows = model.rows.map(row => Object.fromEntries(model.columns.map((key, i) => [key, row[i]])));
+const keys = key => [...new Set(rows.map(row => row[key]))].sort();
+const formatter = new Intl.NumberFormat("en-US", {maximumFractionDigits: 4});
+function element(tag, text) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function options(id, pairs) {
+  get(id).replaceChildren(...pairs.map(([value, label]) => new Option(label, value)));
+}
+options("metric", model.metrics.map(([key, label]) => [key, label]));
+options("period", [["", "All"], ...keys("period").map(value => [value, value])]);
+options("segment", [["", "All"], ...keys("segment").map(value => [value, value])]);
+get("period-label").textContent = model.period;
+get("segment-label").textContent = model.segment;
+get("segment").value = rows.some(r => r.segment === "United Kingdom") ? "United Kingdom" : (rows.some(r => r.segment === "Graduate") ? "Graduate" : "MI");
+if (!get("segment").value) get("segment").selectedIndex = 0;
+function render() {
+  const key = get("metric").value;
+  const [, metric, unit] = model.metrics.find(item => item[0] === key);
+  const period = get("period").value;
+  const segment = get("segment").value;
+  const filtered = rows.filter(row => (!period || row.period === period) && (!segment || row.segment === segment));
+  const available = filtered.filter(row => row[key] !== null);
+  const overview = !segment;
+  const ordered = overview ? [...available].sort((a, b) => b[key] - a[key]) : available;
+  const plotted = overview ? ordered.slice(0, 14) : ordered;
+  const max = Math.max(1, ...plotted.map(row => Math.abs(row[key])));
+  const fmt = value => value === null ? "—" : formatter.format(value) + (unit === "%" ? "%" : "");
+  get("chart-title").textContent = metric + (unit && unit !== "%" ? " (" + unit + ")" : "");
+  get("summary").textContent = available.length ? plotted.length + " shown · " + filtered.length + " filtered records" : "No reported values for this selection.";
+  get("chart").replaceChildren(...plotted.map(row => {
+    const line = element("div");
+    line.className = "line";
+    const track = element("div");
+    track.className = "track";
+    track.setAttribute("aria-hidden", "true");
+    const fill = element("span");
+    fill.className = "fill " + (row[key] < 0 ? "negative" : "positive");
+    fill.style.setProperty("--size", (Math.abs(row[key]) / max * 100) + "%");
+    track.append(fill);
+    const value = element("span", fmt(row[key]));
+    value.className = "value";
+    line.append(element("span", overview ? row.period + " / " + row.segment : row.period), track, value);
+    return line;
+  }));
+  get("head").replaceChildren(...[model.period, model.segment, metric].map(label => element("th", label)));
+  get("data").replaceChildren(...filtered.map(row => {
+    const tr = element("tr");
+    tr.append(...[row.period, row.segment, fmt(row[key])].map(value => element("td", value)));
+    return tr;
+  }));
+}
+for (const id of ["period", "segment", "metric"]) get(id).addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

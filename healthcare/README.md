@@ -1,17 +1,15 @@
-# Hospital Operations & Readmissions
+# Healthcare Enterprise Analytics
 
-Independent portfolio case study | Power BI · SQL
+Compare reported excess readmission ratios across states and six conditions. The [public dashboard](dashboard.html) uses the [published aggregate mart](data/public-mart.csv). The [DuckDB SQL](sql/public.sql) models facilities and measures separately and benchmarks states within each measure.
 
-## Objective
-Monitor monthly volume, adverse-event rates and cost by department. Identify changes requiring operational review.
+## Data and interpretation
 
-## Data
-[Monthly CSV](data/monthly.csv): 48 synthetic aggregate records covering January–December 2025. No individual records or confidential data. Values are illustrative, not observed business outcomes.
+The CMS FY 2026 Hospital Readmissions Reduction Program file contains 18,330 facility–measure records. This release covers July 2021 through June 2024. The mart includes 11,720 numeric, positive ratios across 306 state–condition combinations. Ratios above 1 indicate predicted readmissions above the CMS expected rate. The share above 1 uses available ratios as its denominator. Each measure reports a state median, valid hospital count and state rank. Rank 1 is the highest median and ties share a rank. Missing and suppressed outcomes are excluded from the ratio calculations. The median does not pool case-level risk or estimate statewide patients readmitted. [CMS dataset and dictionary](https://data.cms.gov/provider-data/dataset/9n3s-kdb3)
 
-## Analysis
-[SQL script](sql/analysis.sql) defines the schema and calculates weighted event rates, segment totals and month-over-month volume changes. Import CSV after creating the table.
+Use counts alongside rankings to identify state–condition groups with enough observations for follow-up. The pipeline checks distinct facility–measure keys, valid-record coverage, the count above 1 and preservation of leading zeros in facility IDs.
 
-## Dashboard specification
-Import CSV into Power BI. Use KPI cards for total admissions, readmissions, weighted event rate and cost; a monthly trend, segment comparison and month/segment filters. DAX measures: Total Volume = SUM('admissions'[admissions]); Total Events = SUM('admissions'[readmissions]); Event Rate = DIVIDE([Total Events], [Total Volume]); Total Value = SUM('admissions'[cost]). Rename imported table to admissions. Format Event Rate as percentage.
+## Power BI
 
-Native dashboard workbook not yet included. SQL has not been executed against a database.
+Open [Readmissions.pbip](powerbi/Readmissions.pbip) in Power BI Desktop and refresh the public data. The project includes a report, a semantic model and DAX measures. Desktop refresh and visual rendering remain unverified.
+
+Import the published CSV using [Power Query](powerbi/import.pq). Plot median ratios by state with a condition slicer and a reference line at 1. Recompute the share above 1 as `DIVIDE(SUM(Mart[above_expected]), SUM(Mart[reported_measures]))`. Keep medians and ranks at the original state–condition grain.
