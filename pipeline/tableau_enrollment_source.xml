@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<datasource caption="IPEDS enrollment" inline="true" name="federated.enrollment" version="18.1">
+  <connection class="federated">
+    <named-connections>
+      <named-connection caption="public-mart" name="textscan.enrollment">
+        <connection class="textscan" directory="Data" filename="public-mart.csv" password="" server="" />
+      </named-connection>
+    </named-connections>
+    <relation connection="textscan.enrollment" name="public-mart.csv" table="[public-mart#csv]" type="table">
+      <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+        <column datatype="integer" name="period" ordinal="0" />
+        <column datatype="string" name="segment" ordinal="1" />
+        <column datatype="integer" name="headcount" ordinal="2" />
+        <column datatype="integer" name="previous_headcount" ordinal="3" />
+        <column datatype="integer" name="campus_headcount" ordinal="4" />
+        <column datatype="real" name="rolling_mean" ordinal="5" />
+        <column datatype="real" name="yoy_pct" ordinal="6" />
+        <column datatype="real" name="campus_share_pct" ordinal="7" />
+      </columns>
+    </relation>
+    <metadata-records>
+      <metadata-record class="capability">
+        <remote-name />
+        <remote-type>0</remote-type>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias />
+        <aggregation>Count</aggregation>
+        <contains-null>true</contains-null>
+        <attributes>
+          <attribute datatype="string" name="character-set">"UTF-8"</attribute>
+          <attribute datatype="string" name="collation">"en_US"</attribute>
+          <attribute datatype="string" name="field-delimiter">","</attribute>
+          <attribute datatype="string" name="header-row">"true"</attribute>
+          <attribute datatype="string" name="locale">"en_US"</attribute>
+          <attribute datatype="string" name="single-char">""</attribute>
+        </attributes>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>period</remote-name>
+        <remote-type>20</remote-type>
+        <local-name>[period]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>period</remote-alias>
+        <ordinal>0</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>segment</remote-name>
+        <remote-type>129</remote-type>
+        <local-name>[segment]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>segment</remote-alias>
+        <ordinal>1</ordinal>
+        <local-type>string</local-type>
+        <aggregation>Count</aggregation>
+        <scale>1</scale>
+        <width>1073741823</width>
+        <contains-null>true</contains-null>
+        <collation flag="0" name="LEN_RUS" />
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>headcount</remote-name>
+        <remote-type>20</remote-type>
+        <local-name>[headcount]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>headcount</remote-alias>
+        <ordinal>2</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>previous_headcount</remote-name>
+        <remote-type>20</remote-type>
+        <local-name>[previous_headcount]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>previous_headcount</remote-alias>
+        <ordinal>3</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>campus_headcount</remote-name>
+        <remote-type>20</remote-type>
+        <local-name>[campus_headcount]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>campus_headcount</remote-alias>
+        <ordinal>4</ordinal>
+        <local-type>integer</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>rolling_mean</remote-name>
+        <remote-type>5</remote-type>
+        <local-name>[rolling_mean]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>rolling_mean</remote-alias>
+        <ordinal>5</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>yoy_pct</remote-name>
+        <remote-type>5</remote-type>
+        <local-name>[yoy_pct]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>yoy_pct</remote-alias>
+        <ordinal>6</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+      <metadata-record class="column">
+        <remote-name>campus_share_pct</remote-name>
+        <remote-type>5</remote-type>
+        <local-name>[campus_share_pct]</local-name>
+        <parent-name>[public-mart.csv]</parent-name>
+        <remote-alias>campus_share_pct</remote-alias>
+        <ordinal>7</ordinal>
+        <local-type>real</local-type>
+        <aggregation>Sum</aggregation>
+        <contains-null>true</contains-null>
+        <object-id>[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]</object-id>
+      </metadata-record>
+    </metadata-records>
+  </connection>
+  <aliases enabled="yes" />
+  <column caption="public-mart.csv" datatype="table" name="[__tableau_internal_object_id__].[public-mart.csv_C60B27D311E441ECA49E0C90A82556FD]" role="measure" type="quantitative" />
+  <column caption="Campus Headcount" datatype="integer" name="[campus_headcount]" role="measure" type="quantitative" />
+  <column caption="Campus Share Pct" datatype="real" name="[campus_share_pct]" role="measure" type="quantitative" />
+  <column caption="Headcount" datatype="integer" name="[headcount]" role="measure" type="quantitative" />
+  <column caption="Fall year" datatype="integer" name="[period]" role="dimension" type="ordinal" />
+  <column caption="Previous Headcount" datatype="integer" name="[previous_headcount]" role="measure" type="quantitative" />
+  <column caption="Rolling Mean" datatype="real" name="[rolling_mean]" role="measure" type="quantitative" />
+  <column caption="Segment" datatype="string" name="[segment]" role="dimension" type="nominal" />
+  <column caption="Yoy Pct" datatype="real" name="[yoy_pct]" role="measure" type="quantitative" />
+  <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+  <semantic-values>
+    <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+  </semantic-values>
+  <object-graph>
+    <objects>
+      <object caption="public-mart.csv" id="public-mart.csv_C60B27D311E441ECA49E0C90A82556FD">
+        <properties context="">
+          <relation connection="textscan.enrollment" name="public-mart.csv" table="[public-mart#csv]" type="table">
+            <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+              <column datatype="integer" name="period" ordinal="0" />
+              <column datatype="string" name="segment" ordinal="1" />
+              <column datatype="integer" name="headcount" ordinal="2" />
+              <column datatype="integer" name="previous_headcount" ordinal="3" />
+              <column datatype="integer" name="campus_headcount" ordinal="4" />
+              <column datatype="real" name="rolling_mean" ordinal="5" />
+              <column datatype="real" name="yoy_pct" ordinal="6" />
+              <column datatype="real" name="campus_share_pct" ordinal="7" />
+            </columns>
+          </relation>
+        </properties>
+      </object>
+    </objects>
+  </object-graph>
+</datasource>
+  

@@ -8,6 +8,6 @@ Campus headcount declined from 7,297 in fall 2019 to 5,985 in fall 2022, then ro
 
 ## Tableau
 
-Open [UM-Flint-Enrollment.twb](tableau/UM-Flint-Enrollment.twb) from a local clone with the data folder intact. Tableau Desktop rendering remains unverified.
+Download and open the [packaged Tableau workbook](tableau/UM-Flint-Enrollment.twbx). It includes the enrollment CSV. Tableau Desktop rendering remains unverified.
 
 Use [the Tableau field and dashboard setup](tableau/README.md) with the published CSV. It describes level filters, the trend view and percent formatting.
