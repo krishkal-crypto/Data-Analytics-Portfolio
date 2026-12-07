@@ -41,7 +41,7 @@ def projection(prop, kind):
 
 def visual(page, name, kind, roles, position):
     x, y, width, height, order = position
-    write(page / "visuals" / name / "visual.json", "item/report/definition/visualContainer/2.0.0",
+    write(page / "visuals" / name / "visual.json", "item/report/definition/visualContainer/1.0.0",
           name=name, position=dict(x=x, y=y, z=order, width=width, height=height, tabOrder=order),
           visual=dict(visualType=kind, query=dict(queryState={
               role: {"projections": fields} for role, fields in roles.items()
@@ -68,7 +68,7 @@ def project(name, settings):
     page = pages / "overview"
     write(pages / "pages.json", "item/report/definition/pagesMetadata/1.0.0",
           pageOrder=["overview"], activePageName="overview")
-    write(page / "page.json", "item/report/definition/page/2.0.0", name="overview",
+    write(page / "page.json", "item/report/definition/page/1.0.0", name="overview",
           displayName=title, displayOption="FitToPage", height=720, width=1280)
     keys = list(measures)
     axis = "State" if name == "healthcare" else period
