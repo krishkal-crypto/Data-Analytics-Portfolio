@@ -71,6 +71,8 @@ def build():
                     "SchemaViewerObjectModel", "SheetIdentifierTracking",
                     "WindowsPersistSimpleIdentifiers"):
         add(manifest, feature)
+    add(workbook, "preferences")
+    add(workbook, "style")
     source = parse(ROOT / "pipeline/tableau_enrollment_source.xml").getroot()
     add(workbook, "datasources").append(source)
 
@@ -98,8 +100,6 @@ def build():
 
     add(window, "active", id=2)
     identifier(window, "window")
-    explain = add(workbook, "explain-data", enabled_for_viewer="false", extreme_values_enabled_for_all="false")
-    add(explain, "explanation-types")
 
     indent(workbook)
     target = ROOT / "university/tableau/UM-Flint-Enrollment.twb"

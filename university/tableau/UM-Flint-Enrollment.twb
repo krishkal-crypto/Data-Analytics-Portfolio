@@ -7,6 +7,8 @@
     <SheetIdentifierTracking />
     <WindowsPersistSimpleIdentifiers />
   </document-format-change-manifest>
+  <preferences />
+  <style />
   <datasources>
     <datasource caption="IPEDS enrollment" inline="true" name="federated.enrollment" version="18.1">
       <connection class="federated">
@@ -306,7 +308,4 @@
       <simple-id uuid="{5851CF09-C502-50C0-A4FB-E14FE21E8250}" />
     </window>
   </windows>
-  <explain-data enabled-for-viewer="false" extreme-values-enabled-for-all="false">
-    <explanation-types />
-  </explain-data>
 </workbook>
