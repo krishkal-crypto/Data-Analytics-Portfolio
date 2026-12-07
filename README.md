@@ -2,16 +2,17 @@
 
 **Krishna · SQL · Data Modeling · Business Intelligence**
 
-Four independent analytics case studies using public data. Each project includes executable SQL, a published aggregate dataset, validation checks and a standalone interactive dashboard.
+Four independent analytics case studies using public data and one controls simulation. Each project includes executable SQL, sample outputs, validation checks and a standalone interactive dashboard.
 
-| Project | Decision | Public source | Dashboard |
+| Project | Decision | Data source | Dashboard |
 |---|---|---|---|
+| [Conveyor Controls and Alarm Analysis](controls/) | Diagnose simulated conveyor faults from equipment signals and alarm history | Synthetic controls telemetry | [HTML](controls/dashboard.html) |
 | [Healthcare Enterprise Analytics](healthcare/) | Identify conditions and states for readmission review | CMS FY 2026 HRRP | [HTML](healthcare/dashboard.html) |
 | [Banking and Financial Analytics](finance/) | Compare balance sheets, liquidity and profitability | FDIC BankFind | [HTML](finance/dashboard.html) |
 | [E-commerce Business Intelligence](ecommerce/) | Monitor recorded sales, cancellations and markets | UCI Online Retail II | [HTML](ecommerce/dashboard.html) |
 | [University of Michigan–Flint Enrollment](university/) | Track undergraduate and graduate enrollment | NCES IPEDS | [HTML](university/dashboard.html) |
 
-Download a dashboard HTML file from GitHub and open it in a browser. It contains its own data and works offline. Keep the corresponding `data` folder next to it to use the CSV download link.
+Download a dashboard HTML file from GitHub and open it in a browser. It contains its own data and works offline. The public-data dashboards include links to their CSV exports. The controls project has its own [simulation and verification instructions](controls/).
 
 ## Reproduce the analysis
 

@@ -1,0 +1,3 @@
+scenario,alarm,first_second,last_second,samples
+Blocked photoeye,Photoeye blocked,12,17,6
+Missing motor feedback,Motor feedback missing,4,9,6
