@@ -62,7 +62,8 @@ def project(name, settings):
           version="4.2", settings={})
     report_def = report / "definition"
     write(report_def / "version.json", "item/report/definition/versionMetadata/1.0.0", version="2.0.0")
-    write(report_def / "report.json", "item/report/definition/report/3.0.0", themeCollection={})
+    write(report_def / "report.json", "item/report/definition/report/1.0.0", themeCollection={},
+          layoutOptimization="None")
     pages = report_def / "pages"
     page = pages / "overview"
     write(pages / "pages.json", "item/report/definition/pagesMetadata/1.0.0",
